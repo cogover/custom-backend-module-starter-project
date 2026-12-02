@@ -101,7 +101,9 @@ Cogover runs the module on Runtime V2, which has no `Intl` and ignores the
 locale of `toLocaleString` and `localeCompare`. Add `--runtime-v2`
 (`@cogover/dev-cli` 0.23.0 or later) to see those differences locally, and use
 `formatNumber`, `formatVnd`, `formatDate`, and `sortVietnamese` of
-`@cogover/sdk` 0.19.0 instead of `Intl`:
+`@cogover/sdk` 0.19.0, and `formatInTimeZone`, `toZonedParts`, and
+`fromZonedParts` of `@cogover/sdk` 0.20.0 for other time zones, instead of
+`Intl`:
 
 ```bash
 COGOVER_LOCAL_PORT=3100 cogover-dev run --runtime-v2 --profile <project-slug> -- npm run dev

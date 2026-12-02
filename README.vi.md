@@ -100,7 +100,9 @@ http://127.0.0.1:3100/api/v1/ts-projects/<project-slug>
 Cogover chạy module trên Runtime V2, nơi không có `Intl` và `toLocaleString`,
 `localeCompare` bỏ qua locale. Thêm `--runtime-v2` (`@cogover/dev-cli` 0.23.0 trở
 lên) để thấy các khác biệt này ở local, và dùng `formatNumber`, `formatVnd`,
-`formatDate`, `sortVietnamese` của `@cogover/sdk` 0.19.0 thay cho `Intl`:
+`formatDate`, `sortVietnamese` của `@cogover/sdk` 0.19.0, cùng `formatInTimeZone`,
+`toZonedParts`, `fromZonedParts` của `@cogover/sdk` 0.20.0 cho các múi giờ khác,
+thay cho `Intl`:
 
 ```bash
 COGOVER_LOCAL_PORT=3100 cogover-dev run --runtime-v2 --profile <project-slug> -- npm run dev
