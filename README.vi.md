@@ -97,6 +97,15 @@ URL local là:
 http://127.0.0.1:3100/api/v1/ts-projects/<project-slug>
 ```
 
+Cogover chạy module trên Runtime V2, nơi không có `Intl` và `toLocaleString`,
+`localeCompare` bỏ qua locale. Thêm `--runtime-v2` (`@cogover/dev-cli` 0.23.0 trở
+lên) để thấy các khác biệt này ở local, và dùng `formatNumber`, `formatVnd`,
+`formatDate`, `sortVietnamese` của `@cogover/sdk` 0.19.0 thay cho `Intl`:
+
+```bash
+COGOVER_LOCAL_PORT=3100 cogover-dev run --runtime-v2 --profile <project-slug> -- npm run dev
+```
+
 Có thể chạy kiểm tra kiểu dữ liệu độc lập bằng lệnh:
 
 ```bash
@@ -317,8 +326,9 @@ các file session đã xuất vào Git.
 └── tsconfig.json
 ```
 
-Mỗi lần gọi route, trigger, job hay action đều phải nạp code của module trước
-khi chạy, nên module lớn khởi động chậm. Tổ chức `src/` mỗi điểm vào một file
+Trên runtime trước, mỗi lần gọi route, trigger, job hay action đều phải nạp code
+của module trước khi chạy, nên module lớn khởi động chậm (Runtime V2 chỉ nạp một
+lần cho mỗi version). Tổ chức `src/` mỗi điểm vào một file
 ngay từ đầu để module lớn dần vẫn nạp nhanh:
 
 ```text

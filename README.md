@@ -97,6 +97,16 @@ The local URL is:
 http://127.0.0.1:3100/api/v1/ts-projects/<project-slug>
 ```
 
+Cogover runs the module on Runtime V2, which has no `Intl` and ignores the
+locale of `toLocaleString` and `localeCompare`. Add `--runtime-v2`
+(`@cogover/dev-cli` 0.23.0 or later) to see those differences locally, and use
+`formatNumber`, `formatVnd`, `formatDate`, and `sortVietnamese` of
+`@cogover/sdk` 0.19.0 instead of `Intl`:
+
+```bash
+COGOVER_LOCAL_PORT=3100 cogover-dev run --runtime-v2 --profile <project-slug> -- npm run dev
+```
+
 Run the type checker independently with:
 
 ```bash
@@ -318,8 +328,9 @@ files untracked.
 └── tsconfig.json
 ```
 
-Every invocation of a route, trigger, job, or action first loads the module
-code it runs, so a large module is slow to start. Organize `src/` with one file
+On the previous runtime every invocation of a route, trigger, job, or action
+first loads the module code it runs, so a large module is slow to start
+(Runtime V2 loads it once per version). Organize `src/` with one file
 per entry point from the start, so that the module stays fast to load as it
 grows:
 
